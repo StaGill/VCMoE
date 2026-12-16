@@ -4,18 +4,33 @@
 
 <div class="section level2">
 
-## VCMoE (development version)
+## VCMoE 0.3.1
 
--   `vcmoe_fit_reduced()` now uses the same plug-in default as
-    `vcmoe_glrt()` for joint-path fits and records the method in
-    `reduced_model$null_method`. To reproduce earlier reduced fits, use
+<div class="section level3">
+
+### Inference
+
+-   Joint-path `vcmoe_glrt()` now uses a plug-in null fit by default.
+    Constrained coefficient functions are fixed at their mean over the
+    observed modifier values, and the remaining parameters are refitted.
+    This change can affect test statistics and p-values.
+-   `vcmoe_fit_reduced()` now uses the same null fitting method as the
+    corresponding GLRT.
+-   GLRT bootstrap replicates recompute plug-in levels from their own
+    full-model refits.
+-   The previous projection method remains available through
     `control = list(null_method = "projection")`.
--   `vcmoe_glrt()` now uses a plug-in null by default for joint-path
-    fits. Each tested coefficient path is fixed at its full-fit mean
-    over the observed modifier values while the remaining parameters are
-    refitted. This can change the statistic and p-value. Use
-    `control = list(null_method = "projection")` to reproduce 0.3.0. An
-    explicit `null_projection` also selects that method.
+
+</div>
+
+<div class="section level3">
+
+### Documentation
+
+-   Updated repository, documentation and issue-tracking links following
+    the move to the StaGill organization.
+
+</div>
 
 </div>
 
