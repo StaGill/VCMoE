@@ -12,9 +12,9 @@ varying-coefficient mixture-of-experts models.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://qc-zhao.github.io/VCMoE/}
-  \item \url{https://github.com/qc-zhao/VCMoE}
-  \item Report bugs at \url{https://github.com/qc-zhao/VCMoE/issues}
+  \item \url{https://stagill.github.io/VCMoE/}
+  \item \url{https://github.com/StaGill/VCMoE}
+  \item Report bugs at \url{https://github.com/StaGill/VCMoE/issues}
 }
 
 }

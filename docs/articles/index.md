@@ -11,15 +11,15 @@
 </div>
 
 -   [Gaussian VCMoE
-    Tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-gaussian-no-offset.md):
+    Tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-gaussian-no-offset.md):
 -   [Binomial VCMoE
-    Tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-binomial.md):
+    Tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-binomial.md):
 -   [Negative-Binomial VCMoE
-    Tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-negbin.md):
+    Tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-negbin.md):
 -   [Joint-Path
-    EM](https://qc-zhao.github.io/VCMoE/articles/vcmoe-joint-path.md):
+    EM](https://stagill.github.io/VCMoE/articles/vcmoe-joint-path.md):
 -   [Clustered Observations: CR2 Bands and Gene
-    Screening](https://qc-zhao.github.io/VCMoE/articles/vcmoe-clustered.md):
+    Screening](https://stagill.github.io/VCMoE/articles/vcmoe-clustered.md):
 
 </div>
 

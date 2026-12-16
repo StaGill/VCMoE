@@ -17,11 +17,11 @@ Negative-Binomial varying-coefficient mixture-of-experts models.
 
 Useful links:
 
--   <https://qc-zhao.github.io/VCMoE/>
+-   <https://stagill.github.io/VCMoE/>
 
--   <https://github.com/qc-zhao/VCMoE>
+-   <https://github.com/StaGill/VCMoE>
 
--   Report bugs at <https://github.com/qc-zhao/VCMoE/issues>
+-   Report bugs at <https://github.com/StaGill/VCMoE/issues>
 
 </div>
 

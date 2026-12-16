@@ -16,7 +16,7 @@ Install the package from GitHub with `remotes`:
 
 ``` r
 install.packages("remotes")
-remotes::install_github("qc-zhao/VCMoE")
+remotes::install_github("StaGill/VCMoE")
 ```
 
 </div>

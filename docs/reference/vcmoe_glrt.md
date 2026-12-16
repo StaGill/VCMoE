@@ -87,10 +87,12 @@ vcmoe_glrt(
     Controls for constrained null optimization and diagnostics:
     `lambda_type` (`"observation"`, the default; `"fit_objective"`, the
     scale used by VCMoE 0.2.0; or `"grid_sum"`), `strict` (default
-    `FALSE`), `C_const` (default 1), `null_projection` for joint-path
-    nulls (`"uniform"`, the default, or `"sample_weighted"`, the rule of
-    VCMoE 0.2.0), `maxit` and `reltol` for the null optimizer, and
-    `lambda_tol`.
+    `FALSE`), `C_const` (default 1), `maxit` and `reltol` for the null
+    optimizer, and `lambda_tol`. For joint-path fits, `null_method`
+    selects `"plugin"` (default) or `"projection"`. Supplying
+    `null_projection` (`"uniform"` or `"sample_weighted"`) selects the
+    projection method and is incompatible with an explicit
+    `null_method = "plugin"`.
 
 -   refit\_control:
 
@@ -106,7 +108,10 @@ vcmoe_glrt(
 
 ## Value
 
-A `vcmoe_glrt` object.
+A `vcmoe_glrt` object. `settings$null_method` identifies the fitted null
+method and `null_converged` reports its convergence. For the plug-in
+method, `null_fit$diagnostics$glrt_null_fixed_values` contains the fixed
+levels. Bootstrap diagnostics are in `replicate_summary`.
 
 </div>
 
@@ -143,26 +148,34 @@ example cells from the same donor), use the cluster-robust path tests of
 `vcmoe_confband()` instead.
 
 **Null fits.** Local-grid fits use a constrained BFGS null optimizer.
-Joint-path fits use a grid-projected null: after every M-step each
-constrained coefficient path is replaced by its average over the grid
-points (equal weights by default; with
-`null_projection = "sample_weighted"`, weights proportional to the
-number of observations assigned to each nearest grid point), and
-constrained local slopes are set to zero. An optimizer error, or a null
-fit that beats the full fit on the fitted objective, blocks the test and
-returns an `NA` p-value. A null fit that stops at its iteration limit
-gives a p-value with the warning `null_optimizer_not_fully_converged`
-and `null_converged = FALSE`; `strict = TRUE` blocks it, together with
-every other warning.
+For joint-path fits, the plug-in null evaluates each tested full-fit
+coefficient path at the observed modifier values by linear
+interpolation, using the nearest endpoint outside the grid. It fixes
+that path at the arithmetic mean of these values and its local slope at
+zero. Dispersion paths use the fitted log scale. The remaining
+parameters and posterior membership probabilities are updated
+conditional on the fixed values. The choice of null method can change
+the statistic and p-value. To reproduce VCMoE 0.3.0, set
+`control = list(null_method = "projection")`. That method projects each
+tested path after every M-step using equal grid weights, or nearest-grid
+observation counts for `null_projection = "sample_weighted"`.
+`vcmoe_fit_reduced()` uses the same method for the corresponding
+block-constant fit. An optimizer error, or a null fit that beats the
+full fit on the fitted objective, blocks the test and returns an `NA`
+p-value. A null fit that stops at its iteration limit gives a p-value
+with the warning `null_optimizer_not_fully_converged` and
+`null_converged = FALSE`; `strict = TRUE` blocks it, together with every
+other warning.
 
-**Bootstrap.** Bootstrap refits preserve the engine of `fit`. Each refit
-numbers its components independently, so a component-specific test
-follows the matched reference component into the refit; for a gating
-contrast with `k >= 3` both components of the contrast are followed.
-Draws whose null optimizer failed, or whose null beats the full refit,
-are excluded; draws whose null fit only reached its iteration limit are
-kept. `bootstrap_counts` reports the requested, successful and excluded
-draws.
+**Bootstrap.** Bootstrap refits preserve the engine of `fit` and the
+selected null method. Each plug-in draw computes its fixed levels from
+its own full refit. Each refit numbers its components independently, so
+a component-specific test follows the matched reference component into
+the refit; for a gating contrast with `k >= 3` both components of the
+contrast are followed. Draws whose null optimizer failed, or whose null
+beats the full refit, are excluded; draws whose null fit only reached
+its iteration limit are kept. `bootstrap_counts` reports the requested,
+successful and excluded draws.
 
 </div>
 

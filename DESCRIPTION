@@ -16,9 +16,9 @@ Description: Fits Gaussian, Binomial, and Negative-Binomial
     wild cluster bootstrap bands and path tests, and a cluster-robust screen of
     candidate covariates for expert effects.
 License: MIT + file LICENSE
-URL: https://qc-zhao.github.io/VCMoE/,
-    https://github.com/qc-zhao/VCMoE
-BugReports: https://github.com/qc-zhao/VCMoE/issues
+URL: https://stagill.github.io/VCMoE/,
+    https://github.com/StaGill/VCMoE
+BugReports: https://github.com/StaGill/VCMoE/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3

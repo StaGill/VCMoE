@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">VCMoE</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -25,7 +25,7 @@
     <li><a class="dropdown-item" href="../articles/vcmoe-joint-path.html">Joint-path EM</a></li>
     <li><a class="dropdown-item" href="../articles/vcmoe-clustered.html">Clustered observations</a></li>
   </ul></li>
-      </ul><ul class="navbar-nav"><li class="nav-item"><a class="external-link nav-link" href="https://github.com/qc-zhao/VCMoE" aria-label="GitHub repository"><span class="fa fab fa-github"></span></a></li>
+      </ul><ul class="navbar-nav"><li class="nav-item"><a class="external-link nav-link" href="https://github.com/StaGill/VCMoE" aria-label="GitHub repository"><span class="fa fab fa-github"></span></a></li>
       </ul></div>
 
 
@@ -35,7 +35,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Generalized likelihood-ratio test for VCMoE coefficient variation</h1>
-      <small class="dont-index">Source: <a href="https://github.com/qc-zhao/VCMoE/blob/HEAD/R/glrt.R" class="external-link"><code>R/glrt.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/StaGill/VCMoE/blob/HEAD/R/glrt.R" class="external-link"><code>R/glrt.R</code></a></small>
       <div class="d-none name"><code>vcmoe_glrt.Rd</code></div>
     </div>
 
@@ -113,9 +113,11 @@ approximation; <code>"bootstrap"</code> uses parametric bootstrap calibration;
 <dd><p>Controls for constrained null optimization and diagnostics:
 <code>lambda_type</code> (<code>"observation"</code>, the default; <code>"fit_objective"</code>, the scale
 used by VCMoE 0.2.0; or <code>"grid_sum"</code>), <code>strict</code> (default <code>FALSE</code>),
-<code>C_const</code> (default 1), <code>null_projection</code> for joint-path nulls
-(<code>"uniform"</code>, the default, or <code>"sample_weighted"</code>, the rule of VCMoE
-0.2.0), <code>maxit</code> and <code>reltol</code> for the null optimizer, and <code>lambda_tol</code>.</p></dd>
+<code>C_const</code> (default 1), <code>maxit</code> and <code>reltol</code> for the null optimizer,
+and <code>lambda_tol</code>. For joint-path fits, <code>null_method</code> selects <code>"plugin"</code>
+(default) or <code>"projection"</code>. Supplying <code>null_projection</code> (<code>"uniform"</code>
+or <code>"sample_weighted"</code>) selects the projection method and is
+incompatible with an explicit <code>null_method = "plugin"</code>.</p></dd>
 
 
 <dt id="arg-refit-control">refit_control<a class="anchor" aria-label="anchor" href="#arg-refit-control"></a></dt>
@@ -128,7 +130,10 @@ used by VCMoE 0.2.0; or <code>"grid_sum"</code>), <code>strict</code> (default <
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code>vcmoe_glrt</code> object.</p>
+    <p>A <code>vcmoe_glrt</code> object. <code>settings$null_method</code> identifies the
+fitted null method and <code>null_converged</code> reports its convergence.
+For the plug-in method, <code>null_fit$diagnostics$glrt_null_fixed_values</code>
+contains the fixed levels. Bootstrap diagnostics are in <code>replicate_summary</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -157,17 +162,25 @@ fits it has not been validated and <code>settings$theory_status</code> says so. 
 clustered observations (for example cells from the same donor), use the
 cluster-robust path tests of <code><a href="vcmoe_confband.html">vcmoe_confband()</a></code> instead.</p>
 <p><strong>Null fits.</strong> Local-grid fits use a constrained BFGS null optimizer.
-Joint-path fits use a grid-projected null: after every M-step each
-constrained coefficient path is replaced by its average over the grid
-points (equal weights by default; with <code>null_projection = "sample_weighted"</code>, weights proportional to the number of observations
-assigned to each nearest grid point), and constrained local slopes are set
-to zero. An optimizer error, or a null fit
+For joint-path fits, the plug-in null evaluates each tested full-fit
+coefficient path at the observed modifier values by linear interpolation,
+using the nearest endpoint outside the grid. It fixes that path at the
+arithmetic mean of these values and its local slope at zero. Dispersion
+paths use the fitted log scale. The remaining parameters and posterior
+membership probabilities are updated conditional on the fixed values.
+The choice of null method can change the statistic and p-value.
+To reproduce VCMoE 0.3.0, set <code>control = list(null_method = "projection")</code>.
+That method projects each tested path after every M-step using equal grid
+weights, or nearest-grid observation counts for <code>null_projection = "sample_weighted"</code>. <code><a href="vcmoe_fit_reduced.html">vcmoe_fit_reduced()</a></code> uses the same method for the
+corresponding block-constant fit. An optimizer error, or a null fit
 that beats the full fit on the fitted objective, blocks the test and
 returns an <code>NA</code> p-value. A null fit that stops at its iteration limit gives
 a p-value with the warning <code>null_optimizer_not_fully_converged</code> and
 <code>null_converged = FALSE</code>; <code>strict = TRUE</code> blocks it, together with every
 other warning.</p>
-<p><strong>Bootstrap.</strong> Bootstrap refits preserve the engine of <code>fit</code>. Each refit
+<p><strong>Bootstrap.</strong> Bootstrap refits preserve the engine of <code>fit</code> and the
+selected null method. Each plug-in draw computes its fixed levels from its
+own full refit. Each refit
 numbers its components independently, so a component-specific test follows
 the matched reference component into the refit; for a gating contrast with
 <code>k &gt;= 3</code> both components of the contrast are followed. Draws whose null

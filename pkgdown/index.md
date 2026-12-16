@@ -36,7 +36,7 @@ quality.
 
 ```r
 install.packages("remotes")
-remotes::install_github("qc-zhao/VCMoE")
+remotes::install_github("StaGill/VCMoE")
 ```
 
 Then load the package:

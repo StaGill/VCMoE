@@ -48,7 +48,7 @@ and inference quality.
 
 ``` r
 install.packages("remotes")
-remotes::install_github("qc-zhao/VCMoE")
+remotes::install_github("StaGill/VCMoE")
 ```
 
 </div>
@@ -125,10 +125,10 @@ plot_coefficients(fit)
 Start with the Gaussian tutorial:
 
 [Gaussian inference
-tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-gaussian-no-offset.md)
+tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-gaussian-no-offset.md)
 
 [Joint-path EM
-tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-joint-path.md)
+tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-joint-path.md)
 
 The tutorial shows how to simulate Gaussian data, fit a VCMoE model,
 inspect posterior probabilities, plot analytic simultaneous confidence
@@ -137,12 +137,12 @@ bands, run bootstrap inference, and choose a bandwidth.
 Count-model tutorials are separate:
 
 -   [Binomial model
-    tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-binomial.md)
+    tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-binomial.md)
 -   [Negative-Binomial model
-    tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-negbin.md)
+    tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-negbin.md)
 
 For cells collected from a few donors, see the [clustered observations
-tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-clustered.md):
+tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-clustered.md):
 CR2 bands, path tests and gene screening.
 
 </div>
@@ -153,7 +153,7 @@ CR2 bands, path tests and gene screening.
 
 The full function reference is available here:
 
-[Reference index](https://qc-zhao.github.io/VCMoE/reference/index.md)
+[Reference index](https://stagill.github.io/VCMoE/reference/index.md)
 
 </div>
 

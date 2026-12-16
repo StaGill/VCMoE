@@ -4,9 +4,9 @@
 [![R](https://img.shields.io/badge/R-package-276DC3.svg)](https://www.r-project.org/)
 [![CRAN status](https://www.r-pkg.org/badges/version/VCMoE)](https://cran.r-project.org/package=VCMoE)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://qc-zhao.github.io/VCMoE/)
+[![Documentation](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://stagill.github.io/VCMoE/)
 [![arXiv](https://img.shields.io/badge/arXiv-2601.01699-B31B1B.svg)](https://arxiv.org/abs/2601.01699)
-[![Issues welcome](https://img.shields.io/badge/issues-welcome-brightgreen.svg)](https://github.com/qc-zhao/VCMoE/issues)
+[![Issues welcome](https://img.shields.io/badge/issues-welcome-brightgreen.svg)](https://github.com/StaGill/VCMoE/issues)
 <!-- badges: end -->
 
 ## Varying-Coefficient Mixture-of-Experts Models
@@ -33,7 +33,7 @@ Install the development version from GitHub:
 
 ```r
 install.packages("remotes")
-remotes::install_github("qc-zhao/VCMoE")
+remotes::install_github("StaGill/VCMoE")
 ```
 
 Load the package:
@@ -44,7 +44,7 @@ library(VCMoE)
 
 Need help with installation or usage? Please open a GitHub issue:
 
-<https://github.com/qc-zhao/VCMoE/issues>
+<https://github.com/StaGill/VCMoE/issues>
 
 ## Quick Start
 
@@ -76,17 +76,17 @@ plot_coefficients(fit)
 The full documentation website includes Gaussian, Binomial, and
 Negative-Binomial tutorials plus the function reference:
 
-<https://qc-zhao.github.io/VCMoE/>
+<https://stagill.github.io/VCMoE/>
 
 Useful links:
 
-- [Gaussian simulation tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-gaussian-no-offset.html)
-- [Joint-path EM tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-joint-path.html)
-- [Binomial VCMoE Tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-binomial.html)
-- [Negative-Binomial VCMoE Tutorial](https://qc-zhao.github.io/VCMoE/articles/vcmoe-negbin.html)
-- [Clustered Observations: CR2 Bands and Gene Screening](https://qc-zhao.github.io/VCMoE/articles/vcmoe-clustered.html)
-- [Function reference](https://qc-zhao.github.io/VCMoE/reference/index.html)
-- [GitHub issues](https://github.com/qc-zhao/VCMoE/issues)
+- [Gaussian simulation tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-gaussian-no-offset.html)
+- [Joint-path EM tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-joint-path.html)
+- [Binomial VCMoE Tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-binomial.html)
+- [Negative-Binomial VCMoE Tutorial](https://stagill.github.io/VCMoE/articles/vcmoe-negbin.html)
+- [Clustered Observations: CR2 Bands and Gene Screening](https://stagill.github.io/VCMoE/articles/vcmoe-clustered.html)
+- [Function reference](https://stagill.github.io/VCMoE/reference/index.html)
+- [GitHub issues](https://github.com/StaGill/VCMoE/issues)
 
 ## Citation
 

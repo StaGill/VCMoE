@@ -1,4 +1,4 @@
-url: https://qc-zhao.github.io/VCMoE/
+url: https://stagill.github.io/VCMoE/
 template:
   bootstrap: 5
   bootswatch: flatly
@@ -29,7 +29,7 @@ navbar:
     github:
       icon: fab fa-github
       aria-label: GitHub repository
-      href: https://github.com/qc-zhao/VCMoE
+      href: https://github.com/StaGill/VCMoE
 home:
   title: VCMoE
   description: Varying-coefficient mixture-of-experts models in R
