@@ -671,7 +671,8 @@
 
 .vcmoe_dev_epanechnikov_scb_kernel_constant <- function(kernel_constant = NULL) {
   if (is.null(kernel_constant)) {
-    return(list(value = 5 / (8 * pi), source = "epanechnikov"))
+    # K vanishes at both endpoints and integral(K'^2) / integral(K^2) = 5/2.
+    return(list(value = sqrt(5 / 2) / (2 * pi), source = "epanechnikov"))
   }
   if (!is.numeric(kernel_constant) || length(kernel_constant) != 1L ||
       !is.finite(kernel_constant) || kernel_constant <= 0) {
@@ -702,8 +703,10 @@
   }
   constant <- .vcmoe_dev_epanechnikov_scb_kernel_constant(kernel_constant)
   s <- sqrt(-2 * log(h_eff))
-  dvn <- s + (log(constant$value) - 0.5 * log(log(1 / h_eff))) / s
+  dvn <- s + log(constant$value) / s
   critical <- dvn + (log(2) - log(-log(level))) / s
+  # A nonpositive cutoff cannot define a band. Keep the pointwise calculation.
+  if (!is.finite(critical) || critical <= 0) critical <- NA_real_
   list(
     critical = as.numeric(critical),
     dvn = as.numeric(dvn),
@@ -1033,7 +1036,8 @@
   }
   list(
     intervals = do.call(rbind, interval_rows),
-    diagnostics = do.call(rbind, diagnostic_rows)
+    diagnostics = do.call(rbind, diagnostic_rows),
+    invalid_analytic_critical = !is.null(analytic_meta) && is.na(analytic_meta$critical)
   )
 }
 

@@ -44,8 +44,20 @@
 #'   (not the original unfiltered order). If named, names must match the
 #'   retained design-matrix row names exactly. Missing IDs are rejected.
 #' @details
-#' **Independent observations.** HC0 sandwich intervals with normal critical
-#' values. For `engine = "joint_path_em"`, the covariance is the observed
+#' **Independent observations.** Pointwise intervals use HC0 sandwich
+#' standard errors and normal critical values. The default simultaneous
+#' band uses a two-sided extreme-value approximation for a coefficient
+#' function (`block = "intercept"`). For the Epanechnikov kernel, which
+#' vanishes at both endpoints, the centering term is
+#' `s + log(sqrt(5 / 2) / (2 * pi)) / s`, where
+#' `s = sqrt(-2 * log(scb_h_eff))` and `scb_h_eff` is the bandwidth divided
+#' by the domain length. The approximation can be inaccurate on coarse
+#' grids or with large relative bandwidths. Local slope rows use the same
+#' cutoff without separate calibration. If the cutoff is nonpositive or
+#' nonfinite, simultaneous limits are `NA` and requesting a simultaneous
+#' band gives a warning. Pointwise intervals remain available.
+#'
+#' For `engine = "joint_path_em"`, the covariance is the observed
 #' local-likelihood sandwich evaluated at the joint-path estimate; it does not
 #' include shared-path, label-selection, or finite-grid cross-grid
 #' responsibility uncertainty, so joint-path convergence and the returned
@@ -156,6 +168,17 @@ vcmoe_confband <- function(fit, data = NULL, level = 0.95,
   if ("pointwise_status" %in% names(intervals)) {
     intervals$status <- intervals[[paste0(type, "_status")]]
     intervals$block_reason <- intervals[[paste0(type, "_block_reason")]]
+  }
+  if (identical(type, "simultaneous") && isTRUE(result$invalid_analytic_critical)) {
+    intervals$block_reason[intervals$status != "blocked"] <- "invalid_analytic_critical"
+    intervals$status <- "blocked"
+    if ("simultaneous_status" %in% names(intervals)) {
+      intervals$simultaneous_status <- intervals$status
+      intervals$simultaneous_block_reason <- intervals$block_reason
+    }
+    warning("The analytic critical value is nonpositive or nonfinite. ",
+            "Simultaneous limits are unavailable. Pointwise limits are unaffected.",
+            call. = FALSE)
   }
   intervals$type <- type
   rownames(intervals) <- NULL

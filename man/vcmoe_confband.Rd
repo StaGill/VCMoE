@@ -57,8 +57,20 @@ Pointwise intervals and finite-grid simultaneous bands for the coefficient
 functions of a fitted VCMoE model, from the local sandwich covariance.
 }
 \details{
-\strong{Independent observations.} HC0 sandwich intervals with normal critical
-values. For \code{engine = "joint_path_em"}, the covariance is the observed
+\strong{Independent observations.} Pointwise intervals use HC0 sandwich
+standard errors and normal critical values. The default simultaneous
+band uses a two-sided extreme-value approximation for a coefficient
+function (\code{block = "intercept"}). For the Epanechnikov kernel, which
+vanishes at both endpoints, the centering term is
+\code{s + log(sqrt(5 / 2) / (2 * pi)) / s}, where
+\code{s = sqrt(-2 * log(scb_h_eff))} and \code{scb_h_eff} is the bandwidth divided
+by the domain length. The approximation can be inaccurate on coarse
+grids or with large relative bandwidths. Local slope rows use the same
+cutoff without separate calibration. If the cutoff is nonpositive or
+nonfinite, simultaneous limits are \code{NA} and requesting a simultaneous
+band gives a warning. Pointwise intervals remain available.
+
+For \code{engine = "joint_path_em"}, the covariance is the observed
 local-likelihood sandwich evaluated at the joint-path estimate; it does not
 include shared-path, label-selection, or finite-grid cross-grid
 responsibility uncertainty, so joint-path convergence and the returned

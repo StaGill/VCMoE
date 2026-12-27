@@ -1,3 +1,11 @@
+# VCMoE 0.3.1.9000
+
+- Corrected the Epanechnikov critical value for analytic simultaneous
+  bands in `vcmoe_confband()`. The new constant and centering term can
+  change band widths. A nonpositive or nonfinite cutoff now blocks
+  the simultaneous band with a warning. Pointwise intervals, standard
+  errors and bootstrap bands are unchanged.
+
 # VCMoE 0.3.1
 
 ## Inference
